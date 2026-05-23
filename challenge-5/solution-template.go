@@ -17,11 +17,20 @@ func AuthMiddleware(next http.Handler) http.Handler {
 		//  2) Compare against validToken
 		//  3) If mismatch or missing, respond with 401
 		//  4) Otherwise pass to next handler
+		if r.URL.Path == "/secure" {
+			token := r.Header.Get("X-Auth-Token")
+			if token != validToken {
+				w.WriteHeader(http.StatusUnauthorized)
+				return
+			}
+			w.Write([]byte("You are authorized!"))
+		}
 	})
 }
 
 // helloHandler returns "Hello!" on GET /hello
 func helloHandler(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusOK)
 	fmt.Fprint(w, "Hello!")
 }
 

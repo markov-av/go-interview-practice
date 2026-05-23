@@ -15,23 +15,38 @@ type Manager struct {
 
 // AddEmployee adds a new employee to the manager's list.
 func (m *Manager) AddEmployee(e Employee) {
-	// TODO: Implement this method
+	m.Employees = append(m.Employees, e)
 }
 
 // RemoveEmployee removes an employee by ID from the manager's list.
 func (m *Manager) RemoveEmployee(id int) {
-	// TODO: Implement this method
+	for idx, employee := range m.Employees {
+		if employee.ID == id {
+			m.Employees = append(m.Employees[:idx], m.Employees[idx+1:]...)
+			return
+		}
+	}
 }
 
 // GetAverageSalary calculates the average salary of all employees.
 func (m *Manager) GetAverageSalary() float64 {
-	// TODO: Implement this method
-	return 0
+	salariesSum := 0.0
+	if len(m.Employees) == 0 {
+		return salariesSum
+	}
+	for _, e := range m.Employees {
+		salariesSum += e.Salary
+	}
+	return salariesSum / float64(len(m.Employees))
 }
 
 // FindEmployeeByID finds and returns an employee by their ID.
 func (m *Manager) FindEmployeeByID(id int) *Employee {
-	// TODO: Implement this method
+	for _, e := range m.Employees {
+		if e.ID == id {
+			return &e
+		}
+	}
 	return nil
 }
 
